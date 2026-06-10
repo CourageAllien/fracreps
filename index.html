@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FracReps — Pay only when they show. $400 to $1,000 per meeting.</title>
+<meta name="description" content="A fractional outbound team that books B2B meetings using source-signal outreach. Two tiers: $400 for a qualified meeting, $1,000 for a verified opportunity. No retainers, no setup, no charge for no-shows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #000000;
+  --paper: #ffffff;
+  --rule: 1px solid #000;
+  --gutter: 6vw;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 400;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Subtle grain overlay for editorial paper feel */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.serif { font-family: 'Instrument Serif', serif; font-weight: 400; }
+.italic, .ital { font-style: italic; }
+.mono { font-family: 'IBM Plex Mono', monospace; font-weight: 400; }
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+/* ---------- NAV ---------- */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px var(--gutter);
+  background: var(--paper);
+  border-bottom: var(--rule);
+}
+.logo {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.logo .slash {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 19px;
+  padding: 0 1px;
+  position: relative;
+  top: 1px;
+}
+.nav-cta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid #000;
+  padding-bottom: 2px;
+  transition: opacity 0.2s;
+}
+.nav-cta:hover { opacity: 0.55; }
+
+/* ---------- EYEBROW ---------- */
+.eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 36px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: #000;
+}
+.inverted .eyebrow::before { background: #fff; }
+
+/* ---------- HERO ---------- */
+.hero {
+  padding: 90px var(--gutter) 110px;
+  border-bottom: var(--rule);
+  position: relative;
+}
+.hero h1 {
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
+  font-size: clamp(54px, 9vw, 148px);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  margin-bottom: 44px;
+  max-width: 1280px;
+}
+.hero h1 .ital { font-style: italic; }
+.hero-sub {
+  font-size: clamp(18px, 1.55vw, 21px);
+  line-height: 1.45;
+  max-width: 660px;
+  margin-bottom: 52px;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  padding: 19px 34px;
+  background: #000;
+  color: #fff;
+  border: 1px solid #000;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.cta:hover { background: #fff; color: #000; }
+.cta .arrow { display: inline-block; margin-left: 14px; transition: transform 0.25s ease; }
+.cta:hover .arrow { transform: translateX(5px); }
+
+.cta-light {
+  background: #fff;
+  color: #000;
+  border: 1px solid #fff;
+}
+.cta-light:hover { background: #000; color: #fff; }
+
+.hero-meta {
+  margin-top: 56px;
+  display: flex;
+  gap: 24px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  flex-wrap: wrap;
+}
+.hero-meta span { display: flex; align-items: center; gap: 24px; }
+.hero-meta span:not(:last-child)::after { content: '·'; opacity: 0.5; }
+
+/* hero stagger reveal */
+.hero h1, .hero .hero-sub, .hero .cta, .hero .hero-meta, .hero .eyebrow {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+.hero .eyebrow { animation-delay: 0.05s; }
+.hero h1 { animation-delay: 0.18s; }
+.hero .hero-sub { animation-delay: 0.42s; }
+.hero .cta { animation-delay: 0.6s; }
+.hero .hero-meta { animation-delay: 0.75s; }
+@keyframes rise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- SECTIONS ---------- */
+section { padding: 110px var(--gutter); border-bottom: var(--rule); }
+.section-title {
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
+  font-size: clamp(38px, 5.4vw, 80px);
+  line-height: 1;
+  letter-spacing: -0.022em;
+  margin-bottom: 52px;
+  max-width: 980px;
+}
+.section-title .ital { font-style: italic; }
+
+.prose { max-width: 620px; }
+.prose p { margin-bottom: 18px; line-height: 1.55; }
+.prose p:last-child { margin-bottom: 0; }
+
+/* two-col layout */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+}
+@media (max-width: 880px) {
+  .two-col { grid-template-columns: 1fr; gap: 56px; }
+}
+
+.col-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #000;
+}
+
+.feat-list { list-style: none; }
+.feat-list li {
+  padding: 16px 0;
+  border-bottom: 1px solid #000;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.feat-list li::before {
+  content: '→';
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  margin-right: 14px;
+  font-size: 18px;
+}
+
+/* ---------- MECHANISM STEPS ---------- */
+.steps { max-width: 1200px; }
+.step {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 56px;
+  padding: 56px 0;
+  border-bottom: 1px solid #000;
+  align-items: start;
+}
+.step:first-child { border-top: 1px solid #000; }
+.step-num {
+  font-family: 'Instrument Serif', serif;
+  font-size: 72px;
+  font-style: italic;
+  line-height: 0.9;
+  font-weight: 400;
+}
+.step-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.1;
+  margin-bottom: 18px;
+  font-weight: 400;
+  max-width: 800px;
+}
+.step-body {
+  max-width: 720px;
+  line-height: 1.55;
+  font-size: 16px;
+}
+
+@media (max-width: 720px) {
+  .step { grid-template-columns: 1fr; gap: 14px; padding: 40px 0; }
+  .step-num { font-size: 52px; }
+}
+
+/* ---------- INVERTED PRICING TIERS ---------- */
+.inverted {
+  background: #000;
+  color: #fff;
+  padding: 130px var(--gutter);
+  border-bottom: var(--rule);
+}
+.tiers .section-title { max-width: 1080px; }
+.tiers .lead {
+  max-width: 780px;
+  font-size: clamp(17px, 1.4vw, 19px);
+  line-height: 1.55;
+  margin-bottom: 80px;
+}
+.tier-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+}
+.tier {
+  border: 1px solid #fff;
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+}
+.tier-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  padding-bottom: 18px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid #fff;
+}
+.tier-name {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 400;
+  margin-bottom: 36px;
+  line-height: 1.1;
+}
+.tier-price {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(88px, 12vw, 156px);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+.tier-unit {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 40px;
+}
+.tier-desc {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 40px;
+  max-width: 460px;
+}
+.tier-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  padding-bottom: 14px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid #fff;
+}
+.tier-list { list-style: none; }
+.tier-list li {
+  padding: 14px 0;
+  border-bottom: 1px solid #fff;
+  font-size: 15px;
+  line-height: 1.45;
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+}
+.tier-list li:last-child { border-bottom: none; }
+.tier-list li::before {
+  content: '✓';
+  font-family: 'Instrument Serif', serif;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.tiers .close {
+  margin-top: 64px;
+  padding-top: 36px;
+  border-top: 1px solid #fff;
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.35;
+  max-width: 980px;
+}
+
+@media (max-width: 880px) {
+  .tier-grid { grid-template-columns: 1fr; gap: 28px; }
+  .tier { padding: 36px 30px; }
+}
+
+/* ---------- NO-CHARGE LIST ---------- */
+.no-charge-list { max-width: 900px; }
+.no-charge-list li {
+  padding: 18px 0;
+  border-bottom: 1px solid #000;
+  font-size: 16px;
+  line-height: 1.45;
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+}
+.no-charge-list li:first-child { border-top: 1px solid #000; }
+.no-charge-list li::before {
+  content: '×';
+  font-family: 'Instrument Serif', serif;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+/* ---------- COMPARISON TABLE ---------- */
+.compare-wrap { overflow-x: auto; }
+table.compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  min-width: 720px;
+}
+table.compare th,
+table.compare td {
+  text-align: left;
+  padding: 24px 22px;
+  border-bottom: 1px solid #000;
+  vertical-align: top;
+  line-height: 1.4;
+}
+table.compare thead th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 500;
+  padding-top: 14px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid #000;
+  border-top: 2px solid #000;
+  width: 19%;
+}
+table.compare thead th:first-child { width: 24%; }
+table.compare tbody th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 500;
+  width: 24%;
+}
+.compare .ours-head {
+  background: #000;
+  color: #fff;
+  font-family: 'Instrument Serif', serif !important;
+  font-style: italic;
+  font-size: 22px !important;
+  text-transform: none !important;
+  letter-spacing: -0.01em !important;
+  font-weight: 400 !important;
+}
+.compare .ours {
+  background: #000;
+  color: #fff;
+}
+
+/* ---------- FAQ ---------- */
+.faq-list { max-width: 980px; }
+.faq-item {
+  border-bottom: 1px solid #000;
+  padding: 32px 0;
+}
+.faq-item:first-child { border-top: 1px solid #000; }
+.faq-q {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.2;
+  margin-bottom: 18px;
+  font-weight: 400;
+}
+.faq-a {
+  max-width: 760px;
+  line-height: 1.55;
+  font-size: 16px;
+}
+
+/* ---------- FINAL CTA ---------- */
+.final {
+  text-align: center;
+  padding: 160px var(--gutter);
+  border-bottom: var(--rule);
+}
+.final h2 {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(42px, 7vw, 104px);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  margin-bottom: 44px;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.final h2 .ital { font-style: italic; }
+.final p {
+  max-width: 580px;
+  margin: 0 auto 52px;
+  line-height: 1.55;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+  padding: 36px var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+footer .tag {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 16px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Mobile padding tightening */
+@media (max-width: 720px) {
+  section, .final { padding: 80px var(--gutter); }
+  .hero { padding: 60px var(--gutter) 80px; }
+  .inverted { padding: 90px var(--gutter); }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">frac<span class="slash">/</span>reps</a>
+  <a href="#cta" class="nav-cta">Book a call →</a>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="eyebrow">01 / Fractional outbound · Pay only on show-up</div>
+  <h1>We book the meetings.<br><span class="ital">You pay only when they show.</span></h1>
+  <p class="hero-sub">A fractional outbound team that finds your buyer where they already raised their hand in public, opens by referencing what they actually said, and books them on your calendar. You pay $400 to $1,000 per meeting, only when the right person actually shows up.</p>
+  <a href="#cta" class="cta">Book your first meetings <span class="arrow">→</span></a>
+  <div class="hero-meta">
+    <span>No retainer</span>
+    <span>No setup</span>
+    <span>No charge for no-shows</span>
+  </div>
+</section>
+
+<!-- ============ PROBLEM ============ -->
+<section>
+  <div class="eyebrow">02 / The problem</div>
+  <h2 class="section-title">Hiring an SDR is a <span class="ital">$60,000 gamble.</span></h2>
+  <div class="prose">
+    <p>Months of recruiting, ramping, and managing someone before you know if they can sell. Retainer agencies bill $3,000 to $8,000 a month and hand you activity reports whether anything books or not. Pay-per-reply services charge you for replies that may never reach your calendar. Tools just give you a seat and a learning curve.</p>
+    <p>What you actually want is qualified meetings with the right people. You want to pay for those. Not for activity, slide decks, or seat licenses.</p>
+  </div>
+</section>
+
+<!-- ============ WHAT WE DO ============ -->
+<section>
+  <div class="eyebrow">03 / What we do</div>
+  <h2 class="section-title">Your <span class="ital">fractional</span> outbound team.</h2>
+  <div class="prose" style="margin-bottom: 64px;">
+    <p>FracReps plugs into your existing stack and runs source-signal outreach for you, the kind that books meetings because the prospect already raised their hand publicly on the topic.</p>
+  </div>
+  <div class="two-col">
+    <div>
+      <div class="col-label">You provide</div>
+      <ul class="feat-list">
+        <li>Sending inboxes, warmed and ready</li>
+        <li>Access to your email platform (Instantly, Smartlead, Apollo)</li>
+        <li>A short brief on your offer and your buyer</li>
+      </ul>
+    </div>
+    <div>
+      <div class="col-label">We do</div>
+      <ul class="feat-list">
+        <li>Source-signal research</li>
+        <li>List building from public buyer activity</li>
+        <li>Copywriting and sending</li>
+        <li>Reply handling and qualification</li>
+        <li>Scheduling, reminders, and confirmations end to end</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section>
+  <div class="eyebrow">04 / The source-signal mechanism</div>
+  <h2 class="section-title">We don't react to events. We <span class="ital">mine the rooms</span> your buyer already chose to stand up in.</h2>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">i.</div>
+      <div>
+        <h3 class="step-title">Find the rooms, not the events.</h3>
+        <p class="step-body">We work the places where your buyer already raised their hand: people who spoke at a conference or webinar on your topic (a talk title is a public statement of what they care about right now), people who asked a pointed question in a community like Slack, Circle, or a niche subreddit (their problem, typed out, dated), podcast guests who said yes to 90 minutes on your topic, and people who wrote a detailed review of the tool you replace. Every one of those is a pre-filtered list of people who self-identified, hiding in plain sight, and almost nobody is mining them.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">ii.</div>
+      <div>
+        <h3 class="step-title">Read what they actually said.</h3>
+        <p class="step-body">Our rep pulls the source and reads it. The episode. The talk. The review. The thread. What they argued, asked, or complained about, in their own words, this month.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">iii.</div>
+      <div>
+        <h3 class="step-title">Open by quoting them back to themselves.</h3>
+        <p class="step-body">Line one references the specific thing they said. The prospect knows in one sentence that a person actually listened, because nobody can fake "you flagged the 12 week timeline as your bottleneck on the [show] interview."</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">iv.</div>
+      <div>
+        <h3 class="step-title">One proof, then a ten minute ask.</h3>
+        <p class="step-body">A short follow with a single screenshot of the gap they described, next to someone already past it. No deck. No discovery sync. Just ten minutes on a specific day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIERED PRICING (INVERTED) ============ -->
+<section class="inverted tiers">
+  <div class="eyebrow">05 / Pricing</div>
+  <h2 class="section-title">Two tiers. <span class="ital">You only pay</span> when the right person shows up.</h2>
+  <p class="lead">No retainers. No setup fees. No charge for no-shows or wrong-fit prospects. We own scheduling, reminders, and confirmations end to end, so the meetings that land on your calendar are ones that happen.</p>
+
+  <div class="tier-grid">
+    <article class="tier">
+      <div class="tier-num">Tier 01 / Qualified Meeting</div>
+      <h3 class="tier-name">Right person on your calendar.</h3>
+      <div class="tier-price">$400</div>
+      <div class="tier-unit">per meeting</div>
+      <p class="tier-desc">A prospect who fits your ICP, holds real decision-making authority, and shows up. If they don't show, you don't pay.</p>
+      <div class="tier-label">You're paying for</div>
+      <ul class="tier-list">
+        <li>Right company, ICP-matched</li>
+        <li>Right person, decision-maker or close to it</li>
+        <li>Confirmed attendance</li>
+      </ul>
+    </article>
+
+    <article class="tier">
+      <div class="tier-num">Tier 02 / Verified Opportunity</div>
+      <h3 class="tier-name">A meeting and a brief, before you walk in.</h3>
+      <div class="tier-price">$1,000</div>
+      <div class="tier-unit">per opportunity</div>
+      <p class="tier-desc">Before anyone lands on your calendar, we run a short qualification call to confirm they have budget and an active need for what you do. You get the meeting plus a one-page brief on their situation, budget, and timeline. You walk in already knowing the deal.</p>
+      <div class="tier-label">You're paying for</div>
+      <ul class="tier-list">
+        <li>Everything in Tier 01</li>
+        <li>Verified budget, or a clear path to it</li>
+        <li>Confirmed active need with urgency</li>
+        <li>One-page pre-call brief delivered before the meeting</li>
+      </ul>
+    </article>
+  </div>
+
+  <p class="close">Every meeting is owned by us from booking to confirmation. You're only billed for meetings that actually happen, at the tier they qualify for.</p>
+</section>
+
+<!-- ============ NO CHARGE FOR ============ -->
+<section>
+  <div class="eyebrow">06 / Costs you nothing</div>
+  <h2 class="section-title">If a meeting doesn't actually happen, <span class="ital">you don't pay.</span></h2>
+  <p class="prose" style="margin-bottom: 56px;">The model only works if we're booking real meetings with real people. So anything short of that, you owe nothing. Specifically:</p>
+  <ul class="no-charge-list">
+    <li>Out-of-office replies and bounces</li>
+    <li>"Wrong person" responses and unsubscribes</li>
+    <li>Curious replies that never reach your calendar</li>
+    <li>No-shows that don't rebook inside 14 days</li>
+    <li>Cancellations more than 24 hours out, with no reschedule</li>
+    <li>Anyone who doesn't fit the ICP criteria we agreed at kickoff, regardless of how the meeting was booked</li>
+  </ul>
+  <p style="max-width: 760px; margin-top: 48px; line-height: 1.55;">We use judgment before flagging anything. We'd rather not invoice than play games. Our model only works if you keep coming back.</p>
+</section>
+
+<!-- ============ COMPARISON TABLE ============ -->
+<section>
+  <div class="eyebrow">07 / FracReps vs. the alternatives</div>
+  <h2 class="section-title">Pay for <span class="ital">meetings,</span> not for activity.</h2>
+  <div class="compare-wrap">
+    <table class="compare">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Full-time SDR</th>
+          <th>Retainer agency</th>
+          <th>Pay per reply</th>
+          <th class="ours-head">FracReps</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>Cost</th>
+          <td>$60,000+ salary</td>
+          <td>$3k to $8k / month</td>
+          <td>Per reply, often vague</td>
+          <td class="ours">$400 to $1,000 per meeting, only on show-up</td>
+        </tr>
+        <tr>
+          <th>Ramp</th>
+          <td>60 to 90 days</td>
+          <td>30 to 60 days</td>
+          <td>Days</td>
+          <td class="ours">1 week onboarding</td>
+        </tr>
+        <tr>
+          <th>Risk</th>
+          <td>High, salary burn</td>
+          <td>High, retainer burn</td>
+          <td>Medium</td>
+          <td class="ours">None to client</td>
+        </tr>
+        <tr>
+          <th>Output</th>
+          <td>Whatever they book</td>
+          <td>Activity reports</td>
+          <td>Replies, your job to close</td>
+          <td class="ours">Confirmed meetings, or verified opportunities with a brief</td>
+        </tr>
+        <tr>
+          <th>Mechanism</th>
+          <td>Whatever they learn</td>
+          <td>Templates, volume</td>
+          <td>Volume + light personalization</td>
+          <td class="ours">Source-signal, quote them back</td>
+        </tr>
+        <tr>
+          <th>Lock-in</th>
+          <td>Employment</td>
+          <td>Annual contract</td>
+          <td>Monthly</td>
+          <td class="ours">None</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ WHO IT'S FOR ============ -->
+<section>
+  <div class="eyebrow">08 / Fit</div>
+  <h2 class="section-title">Who this <span class="ital">works for.</span></h2>
+  <div class="two-col">
+    <div>
+      <div class="col-label">You're a fit if</div>
+      <ul class="feat-list">
+        <li>You sell B2B and can articulate a clear buyer profile</li>
+        <li>Your buyer is publicly active: speaks at events, posts in communities, writes reviews, publishes a POV</li>
+        <li>You have warmed sending inboxes, or you'll set them up</li>
+        <li>You can take five to fifteen new meetings a month and close from there</li>
+        <li>You'd rather pay only for meetings that actually happen than send $5,000 a month into a retainer that may not produce</li>
+      </ul>
+    </div>
+    <div>
+      <div class="col-label">You're not if</div>
+      <ul class="feat-list">
+        <li>You don't have or won't set up sending infrastructure</li>
+        <li>Your ICP has no public footprint to mine</li>
+        <li>You want to pay for sends and lists, not outcomes</li>
+        <li>You expect dozens of meetings in week one. We ramp before we scale</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="eyebrow">09 / Q & A</div>
+  <h2 class="section-title">Common <span class="ital">questions.</span></h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <h3 class="faq-q">What if you book no meetings?</h3>
+      <p class="faq-a">You pay nothing. The model only works if we're booking, so that's the only thing we focus on.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Why two tiers, and how do you decide which one applies?</h3>
+      <p class="faq-a">Because not every meeting is worth the same to you. A meeting with the right person who shows up is one thing. A meeting where we've already verified they have budget and an active need, with a one-page brief in your hand before the call, is a different product. Tier 02 applies only when all four signals check out on our qualification call: ICP fit, decision-making authority or access, real budget or a clear path to it, and an active problem with urgency. If any of those is unclear, it's Tier 01 at $400. If none of them are there, we don't hand the prospect over and you're not charged for anything. We document each tier decision so there's nothing to dispute.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">What happens if a confirmed meeting no-shows?</h3>
+      <p class="faq-a">You don't pay. If they reschedule and the new meeting happens within 14 days, that counts. If they ghost, that doesn't cost you anything.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">How many meetings will you book?</h3>
+      <p class="faq-a">That depends on your ICP size, your infrastructure, and how publicly visible your buyer is. We share a realistic projection on the onboarding call once we've seen your inputs. We don't quote numbers blind.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">How fast do we start seeing meetings?</h3>
+      <p class="faq-a">Week one is onboarding: your offer, your buyer, your source map, and a deliverability check. Sending starts week two. First meetings typically land in weeks three to four. Source-signal cycles run slower than blast outbound and book at much higher rates.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Who owns the inboxes and the data?</h3>
+      <p class="faq-a">You do. Everything runs in your name, on your domains, in your platform. If we ever part ways, you keep all of it.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Can we cap how much we spend?</h3>
+      <p class="faq-a">Yes. You set a monthly cap on meetings booked and we stop scheduling new sends once we hit it.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">What if a "booked" meeting was a bad fit?</h3>
+      <p class="faq-a">If it doesn't match the ICP criteria we agreed at kickoff, it doesn't count. We use judgment before invoicing.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">What platforms do you work with?</h3>
+      <p class="faq-a">Instantly, Smartlead, Apollo, and most current cold email tools.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Can we scale up or down?</h3>
+      <p class="faq-a">Yes. Volume scales with your list and your cap. You're in control.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section id="cta" class="final">
+  <h2>Stop paying for activity.<br><span class="ital">Pay for meetings that happen.</span></h2>
+  <p>Most outbound agencies charge you whether they win or lose. We don't. You pay $400 to $1,000 only when a real prospect is on your calendar, at the tier they qualify for. That's the only way we make money, so it's the only thing we focus on.</p>
+  <a href="#" class="cta">Get your first meetings <span class="arrow">→</span></a>
+</section>
+
+<footer>
+  <div class="tag">FracReps. Built for B2B teams who want meetings, not promises.</div>
+  <div>© FracReps</div>
+</footer>
+
+</body>
+</html>
